@@ -63,14 +63,26 @@ npm run dev
 브라우저에서 `http://localhost:5173`을 엽니다. API 문서는
 `http://localhost:8000/docs`에서 확인할 수 있습니다.
 
-## 토스증권 설정
+## 토스증권 Open API 신청 및 연결
 
-토스증권 WTS의 설정 > Open API에서 클라이언트를 등록한 뒤 `.env`에 입력합니다.
+토스증권 연동은 선택 사항입니다. 키가 없어도 대시보드와 멀티 에이전트 흐름은 데모 데이터로 실행할 수 있습니다.
+
+1. 토스증권 계정으로 **토스증권 WTS**에 로그인합니다.
+2. **설정 → Open API**에서 새 클라이언트를 등록합니다. 메뉴 이름이나 자격 요건은 토스증권 정책에 따라 달라질 수 있으므로, 화면의 최신 안내와 약관을 확인합니다.
+3. 발급된 `Client ID`와 `Client Secret`을 복사합니다. Secret은 다시 확인할 수 없을 수 있으므로 안전한 비밀 저장소에 보관합니다.
+4. 레포 루트에서 `cp .env.example .env`를 실행한 후 아래 값을 채웁니다.
+5. 계좌가 하나면 `TOSS_ACCOUNT_SEQ`는 비워둘 수 있습니다. 여러 계좌가 있으면 WTS/Open API 응답의 계좌 순번을 명시해야 합니다.
+
+```bash
+cp .env.example .env
+```
+
+`.env`는 `.gitignore`에 포함되어 있으므로 **절대 Git에 커밋하거나 수강생과 공유하지 마세요.**
 
 ```dotenv
 TOSS_CLIENT_ID=...
 TOSS_CLIENT_SECRET=...
-TOSS_ACCOUNT_SEQ=...
+TOSS_ACCOUNT_SEQ=... # 단일 계좌면 비워둘 수 있음
 OPENAI_API_KEY=...
 DART_API_KEY=...
 QUICK_MODEL=gpt-5.6-luna
@@ -79,6 +91,9 @@ TRADING_MODE=paper
 LIVE_TRADING_ENABLED=false
 ORDER_APPROVAL_REQUIRED=true
 ```
+
+연결 후 `http://localhost:8000/api/health`에서 `"tossConfigured": true`인지 확인합니다.
+처음에는 반드시 `paper` 모드로 시세·공시·토론 흐름만 확인하세요.
 
 안전한 승격 순서:
 
